@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üretim Veri Paneli</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body>
+  <header class="header-row">
+    <div class="header-left">
+      <h1 id="panelTitle">Üretim Takip Paneli</h1>
+      <span id="lastRefresh"></span>
+    </div>
+    <div class="header-right">
+      <div class="lang-toggle">
+        <button id="langTrBtn" class="lang-btn active">TR</button>
+        <button id="langEnBtn" class="lang-btn">EN</button>
+      </div>
+      <button id="themeToggleBtn" class="theme-btn" title="Tema Değiştir">
+        <i id="themeIcon" class="bi bi-moon"></i>
+      </button>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="filter-box">
+      <div class="date-row">
+        <div>
+          <label for="startDate" id="labelStartDate">Başlangıç Tarihi</label>
+          <input type="date" id="startDate" />
+        </div>
+        <div>
+          <label for="endDate" id="labelEndDate">Bitiş Tarihi</label>
+          <input type="date" id="endDate" />
+        </div>
+      </div>
+      <div class="filters-row">
+        <div class="filter-group">
+          <label id="labelHat">Hat</label>
+          <button id="hatFilter" class="filter-button"><span>Tümü</span> ▼</button>
+          <div class="filter-dropdown-menu">
+            <input type="text" placeholder="Ara..." class="filter-search-input">
+            <div class="filter-options"></div>
+            <button class="filter-apply-btn" id="applyHatBtn">Uygula</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label id="labelOperasyon">Operasyon</label>
+          <button id="operasyonFilter" class="filter-button"><span>Tümü</span> ▼</button>
+          <div class="filter-dropdown-menu">
+            <input type="text" placeholder="Ara..." class="filter-search-input">
+            <div class="filter-options"></div>
+            <button class="filter-apply-btn" id="applyOperasyonBtn">Uygula</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label id="labelMakine">Makine</label>
+          <button id="makineFilter" class="filter-button"><span>Tümü</span> ▼</button>
+          <div class="filter-dropdown-menu">
+            <input type="text" placeholder="Ara..." class="filter-search-input">
+            <div class="filter-options"></div>
+            <button class="filter-apply-btn" id="applyMakineBtn">Uygula</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label id="labelVardiya">Vardiya</label>
+          <button id="vardiyaFilter" class="filter-button"><span>Tümü</span> ▼</button>
+          <div class="filter-dropdown-menu">
+            <input type="text" placeholder="Ara..." class="filter-search-input">
+            <div class="filter-options"></div>
+            <button class="filter-apply-btn" id="applyVardiyaBtn">Uygula</button>
+          </div>
+        </div>
+        <button id="applyFilterBtn" class="primary-btn">Filtrele</button>
+      </div>
+    </div>
+    
+    <div class="kpi-row">
+      <div class="kpi-box">
+        <div class="kpi-title" id="kpiTitleUretim">Üretim Performansı</div>
+        <div class="kpi-gauge-container">
+          <canvas id="gaugeUretim" class="kpi-gauge"></canvas>
+        </div>
+        <div class="kpi-values">
+          <div id="labelUretimGercek">Gerçekleşen: <span id="uretimGercek">-</span></div>
+          <div id="labelUretimHedef">Hedef: <span id="uretimHedef">-</span></div>
+        </div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-title" id="kpiTitleHurda">Hurda Oranı</div>
+        <div class="kpi-gauge-container">
+          <canvas id="gaugeHurda" class="kpi-gauge"></canvas>
+        </div>
+        <div class="kpi-values">
+          <div id="labelHurdaGercek">Gerçekleşen: <span id="hurdaGercek">-</span></div>
+          <div id="labelHurdaHedef">Hedef: <span id="hurdaHedef">10</span>%</div>
+        </div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-title" id="kpiTitleDurus">Duruş Süresi</div>
+        <div class="kpi-gauge-container">
+          <canvas id="gaugeDurus" class="kpi-gauge"></canvas>
+        </div>
+        <div class="kpi-values">
+          <div id="labelDurusGercek">Gerçekleşen: <span id="durusGercek">-</span> sa</div>
+          <div id="labelDurusHedef">Max: <span id="durusHedef">3</span> sa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-box">
+        <div class="chart-title" id="chartTitleLine">Haftalık Üretim Takibi</div>
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title" id="chartTitleBar">Vardiya Üretim Detayı</div>
+        <canvas id="stackedBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
